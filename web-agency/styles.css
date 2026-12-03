@@ -259,6 +259,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .carousel-ui .bar { width: 160px; height: 1px; background: var(--line); }
 .carousel-ui .bar span { display: block; height: 100%; width: 30%; background: var(--fg); transition: transform 0.2s; }
 .arrows { display: flex; gap: 8px; }
+.sample-note { font-size: 12px; color: var(--muted); }
 .arrow { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); transition: background 0.3s, color 0.3s; }
 .arrow:hover { background: var(--fg); color: #000; }
 .drag-cursor {
