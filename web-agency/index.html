@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kritsite Studio — Websites people fall into</title>
+  <meta name="description" content="Kritsite is a web design studio. We design and build websites, brands and stores that people remember." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="brand">Kritsite Studio</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact" class="pill pill-light">Start a project</a>
+    </nav>
+  </header>
+
+  <!-- WebGL tunnel + particle logo -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- 1. Dive: the scroll-driven tunnel hero -->
+  <section class="dive" id="top" aria-label="Intro">
+    <div class="dive-sticky">
+      <div class="hero" data-hero>
+        <h1 class="hero-title"><span>Kritsite</span></h1>
+        <p class="hero-sub">A web design studio. We build websites people fall into.</p>
+        <p class="hero-cue">Scroll to dive</p>
+      </div>
+
+      <div class="caption caption-bl" data-caption="0.16,0.36">
+        <span class="mono">01</span>
+        <h2>Every screen down here is a site we launched.</h2>
+        <p>Restaurants, watchmakers, hotels, software. Each one is live and earning.</p>
+      </div>
+      <div class="caption caption-tr" data-caption="0.40,0.60">
+        <span class="mono">02</span>
+        <h2>Scroll faster. The walls keep pace.</h2>
+        <p>Dive and the tunnel spins with you. Climb back up and it turns the other way.</p>
+      </div>
+      <div class="caption caption-bl" data-caption="0.64,0.82">
+        <span class="mono">03</span>
+        <h2>At the bottom, there's space for one more.</h2>
+        <p>Yours.</p>
+      </div>
+
+      <p class="logo-hint mono" data-caption="0.9,1.2">Hover to scatter · Drag to spin</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <!-- 2. Services -->
+    <section class="section services" id="services">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Services</p>
+        <h2 class="display" data-split>What we build</h2>
+        <p class="lead" data-reveal>One studio for everything your website needs, from the first sketch to the ten-thousandth visitor.</p>
+
+        <div class="bento">
+          <article class="svc svc-wide" data-reveal>
+            <canvas class="dots" data-icon="browser"></canvas>
+            <div class="svc-body">
+              <div class="svc-head"><h3>Web design</h3><span class="mono">01</span></div>
+              <p>Sites that look like nobody else's. Art direction, layouts and motion, designed screen by screen.</p>
+              <ul class="tags"><li>Art direction</li><li>UI design</li><li>Motion</li></ul>
+            </div>
+          </article>
+          <article class="svc" data-reveal>
+            <canvas class="dots" data-icon="code"></canvas>
+            <div class="svc-body">
+              <div class="svc-head"><h3>Development</h3><span class="mono">02</span></div>
+              <p>Fast, accessible builds on modern stacks, with animations that hold sixty frames.</p>
+              <ul class="tags"><li>React</li><li>WebGL</li><li>CMS</li></ul>
+            </div>
+          </article>
+          <article class="svc" data-reveal>
+            <canvas class="dots" data-icon="nib"></canvas>
+            <div class="svc-body">
+              <div class="svc-head"><h3>Brand identity</h3><span class="mono">03</span></div>
+              <p>Names, logos, type and colour that carry from the homepage to the business card.</p>
+              <ul class="tags"><li>Logo</li><li>Visual system</li><li>Guidelines</li></ul>
+            </div>
+          </article>
+          <article class="svc" data-reveal>
+            <canvas class="dots" data-icon="bag"></canvas>
+            <div class="svc-body">
+              <div class="svc-head"><h3>E-commerce</h3><span class="mono">04</span></div>
+              <p>Stores built to sell. Product pages and checkouts that turn browsers into buyers.</p>
+              <ul class="tags"><li>Shopify</li><li>Checkout</li><li>Conversion</li></ul>
+            </div>
+          </article>
+          <article class="svc" data-reveal>
+            <canvas class="dots" data-icon="chart"></canvas>
+            <div class="svc-body">
+              <div class="svc-head"><h3>SEO &amp; growth</h3><span class="mono">05</span></div>
+              <p>Search, analytics and steady experiments so the site keeps earning after launch.</p>
+              <ul class="tags"><li>SEO</li><li>Analytics</li><li>A/B testing</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selected work: pinned, scroll-driven 3D cards -->
+    <section class="work" id="work" aria-label="Selected work">
+      <div class="work-sticky">
+        <p class="eyebrow work-eyebrow">Selected work</p>
+        <ol class="ruler" aria-hidden="true"></ol>
+        <div class="work-stage"></div>
+        <div class="work-meta" aria-live="polite">
+          <span class="mono work-count">01 / 07</span>
+          <h3 class="work-title">—</h3>
+          <ul class="tags work-tags"></ul>
+          <a href="#contact" class="pill pill-light">View project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Testimonials -->
+    <section class="section clients" id="clients">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Kind words</p>
+        <h2 class="display" data-split>Clients, in their words</h2>
+        <p class="lead" data-reveal>Founders and teams on what changed once their new site went live.</p>
+      </div>
+      <div class="carousel" data-drag>
+        <div class="track">
+          <!-- Sample testimonials: replace with real client quotes before publishing. -->
+          <figure class="quote">
+            <div class="quote-top"><span class="avatar" style="--a:#c9b38f">AM</span><a href="#work" class="pill pill-ghost">Read the case study ↗</a></div>
+            <blockquote>“A watch is sold on detail, and they got that. The site has the same precision as the movement, and enquiries from abroad have nearly tripled.”</blockquote>
+            <figcaption><strong>Aarav Mehta</strong><span>Founder, Morrow Watches</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="quote-top"><span class="avatar" style="--a:#d98a6c">LC</span><a href="#work" class="pill pill-ghost">Read the case study ↗</a></div>
+            <blockquote>“Our website finally feels like arriving at the hotel. Direct bookings overtook the travel agencies for the first time.”</blockquote>
+            <figcaption><strong>Lucía Campos</strong><span>Owner, Casa Alta</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="quote-top"><span class="avatar" style="--a:#7d8fd6">TO</span><a href="#work" class="pill pill-ghost">Read the case study ↗</a></div>
+            <blockquote>“They shipped a complex product site on schedule, with craft our team still points to. Trial sign-ups rose 34% in the first month.”</blockquote>
+            <figcaption><strong>Tobi Okafor</strong><span>COO, Ledgerly</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="quote-top"><span class="avatar" style="--a:#9fb59a">IN</span><a href="#work" class="pill pill-ghost">Read the case study ↗</a></div>
+            <blockquote>“People used to find us on Instagram and buy elsewhere. Now the product page does the selling. Repeat orders are up 41%.”</blockquote>
+            <figcaption><strong>Ingrid Nilsen</strong><span>Co-founder, Nordlys</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="quote-top"><span class="avatar" style="--a:#e0675a">RD</span><a href="#work" class="pill pill-ghost">Read the case study ↗</a></div>
+            <blockquote>“We came for a menu site and left with a brand. Online orders doubled in six weeks.”</blockquote>
+            <figcaption><strong>Rohan Dsouza</strong><span>Co-owner, Ember &amp; Ash</span></figcaption>
+          </figure>
+          <figure class="quote quote-cta">
+            <h3>Be our next story.</h3>
+            <p>Tell us what you are building.</p>
+            <a href="#contact" class="pill pill-light">Start a project</a>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap carousel-ui">
+        <div class="bar"><span></span></div>
+        <div class="arrows">
+          <button class="arrow" data-dir="-1" aria-label="Previous">←</button>
+          <button class="arrow" data-dir="1" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="drag-cursor" aria-hidden="true">Drag</div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="contact" id="contact">
+      <div class="stage" aria-hidden="true">
+        <span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span>
+        <div class="floor"></div>
+        <div class="plinth"><div class="monitor"><span></span></div></div>
+      </div>
+      <div class="contact-inner">
+        <p class="eyebrow" data-reveal>Contact</p>
+        <h2 class="display display-xl" data-split>Contact us</h2>
+        <p class="lead" data-reveal>Tell us about the site you want people to fall into. We reply within one working day.</p>
+        <div class="cta-row" data-reveal>
+          <a href="mailto:hello@kritsite.com?subject=New%20project" class="pill pill-light">Start a project</a>
+          <a href="mailto:hello@kritsite.com" class="pill pill-ghost">hello@kritsite.com</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© <span id="year"></span> Kritsite Studio</span>
+        <span class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#top">Back to top ↑</a></span>
+      </div>
+      <div class="wordmark" aria-hidden="true"><span>Kritsite</span></div>
+    </footer>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
