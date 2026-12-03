@@ -187,10 +187,46 @@
         <p class="eyebrow" data-reveal>Contact</p>
         <h2 class="display display-xl" data-split>Contact us</h2>
         <p class="lead" data-reveal>Tell us about the site you want people to fall into. We reply within one working day.</p>
-        <div class="cta-row" data-reveal>
-          <a href="mailto:hello@kritsite.com?subject=New%20project" class="pill pill-light">Start a project</a>
-          <a href="mailto:hello@kritsite.com" class="pill pill-ghost">hello@kritsite.com</a>
-        </div>
+        <form class="lead-form" id="lead-form" novalidate data-reveal>
+          <div class="field">
+            <label for="lf-name">Your name</label>
+            <input id="lf-name" name="name" autocomplete="name" required maxlength="120" />
+            <small class="err" data-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="lf-email">Email</label>
+            <input id="lf-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+            <small class="err" data-for="email"></small>
+          </div>
+          <div class="field">
+            <label for="lf-company">Company <span>(optional)</span></label>
+            <input id="lf-company" name="company" autocomplete="organization" maxlength="160" />
+          </div>
+          <div class="field">
+            <label for="lf-type">What do you need?</label>
+            <select id="lf-type" name="projectType">
+              <option>Website design &amp; build</option><option>Website redesign</option><option>E-commerce store</option>
+              <option>Brand identity</option><option>SEO &amp; growth</option><option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lf-budget">Budget</label>
+            <select id="lf-budget" name="budget">
+              <option>Not sure yet</option><option>Under ₹50k</option><option>₹50k – ₹1.5L</option><option>₹1.5L – ₹5L</option><option>₹5L+</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="lf-message">About the project</label>
+            <textarea id="lf-message" name="message" rows="4" required maxlength="5000" placeholder="What are you building, and when do you need it?"></textarea>
+            <small class="err" data-for="message"></small>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="lf-website">Leave this empty</label><input id="lf-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <div class="form-foot field-full">
+            <button type="submit" class="pill pill-light">Send enquiry →</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <p class="alt-contact" data-reveal>Prefer email? Write to <a href="mailto:hello@kritsite.com">hello@kritsite.com</a></p>
       </div>
     </section>
 

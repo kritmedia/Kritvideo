@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Leads — Kritsite Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <!-- Sign in -->
+  <main class="login" id="login-view" hidden>
+    <form class="login-card" id="login-form" novalidate>
+      <a href="/" class="brand">Kritsite Studio</a>
+      <h1>Admin sign in</h1>
+      <p class="sub">See and manage the enquiries sent from the website.</p>
+      <label for="login-email">Email</label>
+      <input id="login-email" name="email" type="email" autocomplete="username" required />
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+      <button type="submit" class="btn btn-primary">Sign in</button>
+      <p class="login-error" id="login-error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Dashboard -->
+  <div class="app" id="app-view" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="brand">Kritsite Studio</a>
+        <span class="crumb">Leads</span>
+      </div>
+      <div class="topbar-right">
+        <span class="who" id="who"></span>
+        <a class="btn btn-ghost" id="export" href="/api/admin/leads.csv">Export CSV</a>
+        <button class="btn btn-ghost" id="logout" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats" id="stats" aria-label="Lead totals"></section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search name, email, company or message" aria-label="Search leads" />
+          <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+          <button class="btn btn-ghost" id="refresh" type="button">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="leads">
+            <thead>
+              <tr><th>Received</th><th>Name</th><th>Company</th><th>Project</th><th>Budget</th><th>Status</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty" id="empty" hidden></div>
+        </div>
+
+        <div class="pager">
+          <span id="page-info"></span>
+          <div>
+            <button class="btn btn-ghost" id="prev" type="button">← Newer</button>
+            <button class="btn btn-ghost" id="next" type="button">Older →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lead detail drawer -->
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="d-name" role="dialog">
+      <div class="drawer-head">
+        <div>
+          <p class="d-date" id="d-date"></p>
+          <h2 id="d-name"></h2>
+          <a id="d-email" class="d-email"></a>
+        </div>
+        <button class="icon-btn" id="d-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <dl class="d-meta">
+        <div><dt>Company</dt><dd id="d-company"></dd></div>
+        <div><dt>Project</dt><dd id="d-project"></dd></div>
+        <div><dt>Budget</dt><dd id="d-budget"></dd></div>
+      </dl>
+      <h3>Message</h3>
+      <p class="d-message" id="d-message"></p>
+
+      <h3>Pipeline</h3>
+      <label for="d-status" class="lbl">Status</label>
+      <select id="d-status"></select>
+      <label for="d-notes" class="lbl">Private notes</label>
+      <textarea id="d-notes" rows="5" placeholder="Call notes, next steps, quotes sent…"></textarea>
+      <div class="d-actions">
+        <button class="btn btn-primary" id="d-save" type="button">Save changes</button>
+        <a class="btn btn-ghost" id="d-reply">Reply by email</a>
+        <span class="d-saved" id="d-saved" role="status"></span>
+      </div>
+
+      <details class="d-tech">
+        <summary>Technical details</summary>
+        <dl>
+          <div><dt>Lead ID</dt><dd id="d-id"></dd></div>
+          <div><dt>Came from</dt><dd id="d-ref"></dd></div>
+          <div><dt>IP address</dt><dd id="d-ip"></dd></div>
+          <div><dt>Browser</dt><dd id="d-ua"></dd></div>
+          <div><dt>Last updated</dt><dd id="d-updated"></dd></div>
+        </dl>
+      </details>
+      <button class="btn btn-danger" id="d-delete" type="button">Delete lead</button>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

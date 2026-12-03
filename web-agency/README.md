@@ -1,29 +1,78 @@
-# Kritsite Studio — web agency site
+# Kritsite Studio — website + leads admin
 
-A standalone, dark editorial agency site with scroll-driven animation. Plain HTML/CSS/JS, no build step.
-three.js (MIT) is vendored in `vendor/`.
+A dark, scroll-animated agency website with a contact form, and a password-protected admin dashboard
+where you can see and manage the leads it collects.
 
-## Run locally
+```
+web-agency/
+├── server.js            # starts everything (site, API, admin)
+├── server/
+│   ├── app.js           # routes: lead form API + admin API
+│   ├── db.js            # SQLite storage (Node's built-in driver)
+│   └── security.js      # admin login cookie, rate limiting, cross-site guard
+├── public/              # everything the browser downloads
+│   ├── index.html, styles.css, main.js, images/, vendor/three.module.min.js
+│   └── admin/           # dashboard: index.html, admin.css, admin.js
+└── test/api.test.js
+```
 
-Serve the folder over HTTP (ES modules don't load from `file://`):
+## Run it
 
-    npx serve web-agency      # or: python3 -m http.server -d web-agency
+Needs Node.js 22.5 or newer.
 
-## What scrolls
+```bash
+cd web-agency
+npm install
+cp .env.example .env     # then set ADMIN_EMAIL, ADMIN_PASSWORD and SESSION_SECRET
+npm start
+```
 
-- **Dive (hero):** a WebGL tunnel of website screens. Scrolling flies the camera down it; scroll speed spins
-  the rings (and reverses when you scroll up). Captions fade in at set points.
-- **Particle logo:** at the bottom of the tunnel the particles assemble into a "K". Hover scatters them, drag spins it.
-- **Services:** bento cards; icons are made of dots that fly into place when the card enters view and scatter under the cursor.
-- **Selected work:** a pinned section. Project cards tilt in 3D, swap as you scroll, and the ruler index tracks the active one.
-- **Testimonials:** drag/arrow carousel with a custom "Drag" cursor. (The quotes are sample copy — replace before publishing.)
-- **Contact + footer:** spotlit stage and a wordmark that rises into view.
+- Website: http://localhost:3000 — the form is in the **Contact** section.
+- Admin: http://localhost:3000/admin — sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 
-Respects `prefers-reduced-motion`.
+Generate a session secret with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Run the tests with `npm test`.
+
+## What the admin can do
+
+- Totals for all leads, the last 7 days, and each pipeline stage (New → Contacted → Qualified → Won / Lost).
+  Click a total to filter by it.
+- Search by name, email, company or message; filter by status; page through older leads.
+- Open a lead to read the full message, change its status, keep private notes, reply by email, or delete it.
+- Export the current view to CSV (opens in Excel / Google Sheets).
+- New leads show up automatically every minute while the dashboard is open.
+
+## Security notes
+
+- One admin account, set by environment variables. The login cookie is HTTP-only, `SameSite=Strict`,
+  lasts 12 hours, and is HTTPS-only when `NODE_ENV=production`.
+- Sign-in is limited to 10 attempts per 15 minutes per IP; the form to 5 submissions per 10 minutes per IP.
+- The form has a hidden honeypot field that silently drops most spam bots.
+- Admin pages send `noindex`, a strict Content-Security-Policy and block framing.
+- CSV export neutralises spreadsheet formulas so a malicious lead can't run anything in Excel.
+
+## Deploying
+
+The server keeps leads in a SQLite file (`DB_FILE`, default `./data/leads.db`), so it needs a host with a
+**persistent disk**: e.g. Render (with a disk), Railway (with a volume), Fly.io (with a volume), or any VPS.
+Set the variables from `.env.example` in the host's dashboard, set `NODE_ENV=production`, and if the host
+puts a proxy in front of the app set `TRUST_PROXY=1`. Back up the database file regularly.
+
+It will **not** keep data on Vercel or Netlify serverless functions, whose disks are wiped. To host there,
+swap `server/db.js` for a hosted database (Postgres on Neon/Supabase, etc.) — the rest of the code only
+uses the functions that file exports.
 
 ## Customise
 
-- Brand name/copy: `index.html`
-- Projects in the work section: `PROJECTS` in `main.js` (mockups are CSS, styled by `.m-*` in `styles.css`)
-- Tunnel screen designs: `PALETTES` / `WORDS` in `main.js`
-- Logo letter: `sampleGlyph()` in `main.js`
+- Brand name/copy: `public/index.html`
+- Form options: the `<select>`s in `public/index.html` **and** `PROJECT_TYPES` / `BUDGETS` in `server/app.js` (they must match)
+- Pipeline stages: `STATUSES` in `server/db.js` and `STATUS_LABEL` in `public/admin/admin.js`
+- Projects in the work section: `PROJECTS` in `public/main.js`
+- Tunnel images: `HERO_IMAGES` in `public/main.js`
+
+The testimonials and “Selected work” projects are sample content — replace them before going live.

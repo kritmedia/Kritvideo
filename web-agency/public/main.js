@@ -464,3 +464,57 @@ if (!isTouch) {
 
 updateCarouselBar();
 onScroll();
+
+/* ------------------------------------------------------------------ */
+/* Lead form → POST /api/leads                                          */
+/* ------------------------------------------------------------------ */
+const form = document.getElementById('lead-form');
+if (form) {
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type="submit"]');
+  const showErrors = (fields = {}) => {
+    form.querySelectorAll('.err').forEach((el) => {
+      const msg = fields[el.dataset.for] || '';
+      el.textContent = msg;
+      el.closest('.field').classList.toggle('invalid', !!msg);
+    });
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const fields = {};
+    if (!data.name.trim()) fields.name = 'Please tell us your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) fields.email = 'Please enter a valid email address.';
+    if (data.message.trim().length < 10) fields.message = 'A sentence or two about the project helps us reply properly.';
+    showErrors(fields);
+    if (Object.keys(fields).length) {
+      status.className = 'form-status bad'; status.textContent = 'Please check the highlighted fields.';
+      form.querySelector('.invalid input, .invalid textarea')?.focus();
+      return;
+    }
+    button.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, referrer: document.referrer }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showErrors(body.fields);
+        throw new Error(body.error || 'Something went wrong.');
+      }
+      form.classList.add('sent');
+      form.innerHTML = `<h3>Thank you, ${escapeHtml(data.name.trim().split(' ')[0])}.</h3><p>We've got your enquiry and will reply within one working day.</p>`;
+    } catch (err) {
+      status.className = 'form-status bad';
+      status.textContent = err instanceof TypeError
+        ? 'Could not reach the server. Please email hello@kritsite.com instead.'
+        : err.message;
+      button.disabled = false;
+    }
+  });
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
