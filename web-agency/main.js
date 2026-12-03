@@ -33,96 +33,32 @@ const revealIO = new IntersectionObserver((entries) => {
 document.querySelectorAll('[data-reveal], [data-split]').forEach((el) => revealIO.observe(el));
 
 /* ------------------------------------------------------------------ */
-/* Procedural "website screen" textures for the tunnel walls           */
+/* Website screens for the tunnel walls                                */
 /* ------------------------------------------------------------------ */
-const PALETTES = [
-  ['#f4efe6', '#1b1b1b', '#d6402b'], ['#111216', '#f3f3f3', '#f5c242'], ['#e9ecf5', '#13204a', '#3b5bfd'],
-  ['#f7e3e8', '#7a0f2e', '#e0336a'], ['#1d2a22', '#e9efe6', '#9fd18b'], ['#fbf6ee', '#3a2a1c', '#c08a4a'],
-  ['#0d1b3d', '#ffffff', '#62a8ff'], ['#f2d64b', '#1a1a1a', '#e2452b'], ['#ece9e4', '#222', '#777'],
-  ['#2a0f14', '#ffd7c2', '#ff6b3d'], ['#dfeef0', '#12343b', '#1f9bab'], ['#fff', '#111', '#ff3d7f'],
-];
-const WORDS = [
-  ['Slow coffee.', 'Roasted on Sundays'], ['MAKE WAVES', 'Surf school & café'], ['Field Notes', 'A journal for walkers'],
-  ['BRUT', 'Concrete homes'], ['Atelier Nº4', 'Tailoring since 1962'], ['Ride far.', 'Gravel bikes'],
-  ['NIGHT MARKET', 'Street food, Fridays'], ['Bloom & Co', 'Flowers by the hour'], ['Studio Nine', 'Architecture'],
-  ['Open Water', 'Sailing holidays'], ['HOT & READY', 'Pizza, 2am'], ['Quiet Hours', 'A boutique hotel'],
-  ['Saffron', 'Modern Indian kitchen'], ['ORBIT', 'Project software'], ['Kiln', 'Handmade ceramics'],
-  ['WILD GAME', 'Safari lodges'], ['Paper Moon', 'Bookshop & bar'], ['VOLT', 'Electric scooters'],
-];
+const HERO_IMAGES = ['basil-ember', 'fitsphere', 'kritvideo', 'taskflow', 'trailvista', 'urbannest'].map((n) => `images/${n}.webp`);
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
-function imageBlock(ctx, x, y, w, h, pal, seed) {
-  const g = ctx.createLinearGradient(x, y, x + w, y + h);
-  const hues = [[pal[2], pal[1]], ['#f3b17a', '#6b3b5a'], ['#7ec8d6', '#1e4b6e'], ['#b9d98a', '#2f5d3a']][seed % 4];
-  g.addColorStop(0, hues[0]); g.addColorStop(1, hues[1]);
-  ctx.save(); roundRect(ctx, x, y, w, h, 10); ctx.clip(); ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
-  ctx.globalAlpha = 0.55; ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.arc(x + w * 0.68, y + h * 0.38, Math.min(w, h) * 0.18, 0, Math.PI * 2); ctx.fill();
-  ctx.globalAlpha = 0.35; ctx.fillStyle = '#000';
-  ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x + w * 0.35, y + h * 0.55); ctx.lineTo(x + w * 0.6, y + h * 0.8);
-  ctx.lineTo(x + w * 0.8, y + h * 0.62); ctx.lineTo(x + w, y + h); ctx.fill();
-  ctx.restore();
-}
-function lines(ctx, x, y, w, n, color) {
-  ctx.fillStyle = color; ctx.globalAlpha = 0.35;
-  for (let i = 0; i < n; i++) ctx.fillRect(x, y + i * 12, w * (i === n - 1 ? 0.6 : 1), 5);
-  ctx.globalAlpha = 1;
-}
-function makeSiteTexture(i) {
-  const W = 512, H = 320;
+// Draws the image onto a rounded-corner canvas (transparent until loaded, so panels pop in cleanly).
+function imageTexture(src) {
+  const W = 1024, H = 576;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const ctx = c.getContext('2d');
-  const pal = PALETTES[i % PALETTES.length];
-  const [title, sub] = WORDS[i % WORDS.length];
-  roundRect(ctx, 0, 0, W, H, 22); ctx.clip();
-  ctx.fillStyle = pal[0]; ctx.fillRect(0, 0, W, H);
-  // nav
-  ctx.fillStyle = pal[1]; ctx.font = '600 13px Arial'; ctx.textBaseline = 'middle';
-  ctx.fillText(title.split(' ')[0].toUpperCase(), 22, 24);
-  ctx.globalAlpha = 0.45; for (let k = 0; k < 3; k++) ctx.fillRect(W - 210 + k * 44, 22, 30, 4); ctx.globalAlpha = 1;
-  ctx.fillStyle = pal[2]; roundRect(ctx, W - 74, 13, 54, 22, 11); ctx.fill();
-
-  const serif = i % 3 === 0;
-  const display = serif ? 'Georgia, serif' : (i % 3 === 1 ? 'Impact, "Arial Black", sans-serif' : '"Arial Black", Arial, sans-serif');
-  const layout = i % 5;
-  ctx.fillStyle = pal[1];
-  if (layout === 0) {
-    ctx.textAlign = 'center'; ctx.font = `${serif ? 'italic 400' : '900'} 64px ${display}`; ctx.fillText(title, W / 2, 128);
-    ctx.font = '400 15px Arial'; ctx.globalAlpha = 0.7; ctx.fillText(sub, W / 2, 176); ctx.globalAlpha = 1;
-    ctx.fillStyle = pal[2]; roundRect(ctx, W / 2 - 54, 204, 108, 32, 16); ctx.fill();
-    imageBlock(ctx, 30, 256, 140, 90, pal, i); imageBlock(ctx, 186, 256, 140, 90, pal, i + 1); imageBlock(ctx, 342, 256, 140, 90, pal, i + 2);
-  } else if (layout === 1) {
-    ctx.font = `${serif ? '400' : '900'} 46px ${display}`;
-    const parts = title.split(' ');
-    ctx.fillText(parts[0], 26, 104); if (parts[1]) ctx.fillText(parts.slice(1).join(' '), 26, 154);
-    lines(ctx, 28, 186, 190, 3, pal[1]);
-    ctx.fillStyle = pal[2]; roundRect(ctx, 26, 236, 110, 34, 17); ctx.fill();
-    imageBlock(ctx, 262, 58, 226, 236, pal, i);
-  } else if (layout === 2) {
-    imageBlock(ctx, 0, 0, W, H, pal, i);
-    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-    ctx.font = `${serif ? '400' : '900'} 58px ${display}`; ctx.fillText(title, W / 2, 158);
-    ctx.font = '400 14px Arial'; ctx.fillText(sub.toUpperCase(), W / 2, 200);
-  } else if (layout === 3) {
-    ctx.font = `${serif ? '400' : '900'} 40px ${display}`; ctx.fillText(title, 26, 90);
-    ctx.font = '400 13px Arial'; ctx.globalAlpha = 0.65; ctx.fillText(sub, 28, 126); ctx.globalAlpha = 1;
-    for (let k = 0; k < 3; k++) { imageBlock(ctx, 26 + k * 158, 150, 146, 110, pal, i + k); lines(ctx, 26 + k * 158, 272, 110, 2, pal[1]); }
-  } else {
-    ctx.globalAlpha = 0.1; ctx.textAlign = 'center'; ctx.font = `900 150px ${display}`;
-    ctx.fillText(title.split(' ')[0].toUpperCase(), W / 2, 170); ctx.globalAlpha = 1;
-    const g = ctx.createRadialGradient(W / 2 - 20, 140, 10, W / 2, 170, 90);
-    g.addColorStop(0, '#fff'); g.addColorStop(0.4, pal[2]); g.addColorStop(1, pal[1]);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, 170, 84, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = pal[1]; ctx.font = '600 14px Arial'; ctx.fillText(sub, W / 2, 290);
-  }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; // seen from inside the cylinder
+  const img = new Image();
+  img.onload = () => {
+    const ctx = c.getContext('2d');
+    roundRect(ctx, 0, 0, W, H, 30); ctx.clip();
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    tex.needsUpdate = true;
+  };
+  img.src = src;
   return tex;
 }
 
@@ -167,7 +103,7 @@ function initGL() {
   // tunnel
   const R = 6, GAP = 1.9, RINGS = 36, PER = 12;
   const L = RINGS * GAP;
-  const textures = Array.from({ length: 18 }, (_, i) => makeSiteTexture(i));
+  const textures = HERO_IMAGES.map(imageTexture);
   const materials = textures.map((map) => new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, alphaTest: 0.5, color: 0xdedede }));
   const arc = ((Math.PI * 2) / PER) * 0.84;
   const panelGeo = new THREE.CylinderGeometry(R, R, 1.45, 12, 1, true, -arc / 2, arc);
@@ -182,7 +118,7 @@ function initGL() {
     ring.userData.spin = (r % 2 ? 1 : -1) * (0.7 + Math.random() * 0.5);
     for (let k = 0; k < PER; k++) {
       if (Math.random() < 0.1) continue;
-      const m = new THREE.Mesh(panelGeo, materials[(n++ * 7 + r) % materials.length]);
+      const m = new THREE.Mesh(panelGeo, materials[(n++ + r * 2) % materials.length]);
       m.rotation.z = (k / PER) * Math.PI * 2;
       ring.add(m);
     }
